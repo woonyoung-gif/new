@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신문사설 아카이브 | Editorial Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts for icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="material-symbols-lined logo-icon">newsmode</span>
+            <h1>신문사설 아카이브</h1>
+        </div>
+        <p class="subtitle">10개의 엄선된 사설 데이터베이스에서 통찰력을 발견하세요.</p>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <div class="glass-search-box">
+                <div class="select-wrapper">
+                    <select id="searchType">
+                        <option value="all">전체 검색</option>
+                        <option value="author">작성자</option>
+                        <option value="background">배경 (Background)</option>
+                        <option value="keyword">키워드 (제목+주장)</option>
+                        <option value="fact">사실 정보 (Fact)</option>
+                    </select>
+                    <span class="material-symbols-outlined dropdown-icon">expand_more</span>
+                </div>
+                <div class="input-wrapper">
+                    <span class="material-symbols-outlined search-icon">search</span>
+                    <input type="text" id="searchInput" placeholder="검색어를 입력하세요...">
+                </div>
+                <button id="searchBtn">검색하기</button>
+            </div>
+            <div class="search-tags">
+                <span class="tag-label">추천 검색어:</span>
+                <span class="tag-chip" onclick="setQuery('교육')">#교육</span>
+                <span class="tag-chip" onclick="setQuery('기후')">#기후</span>
+                <span class="tag-chip" onclick="setQuery('반도체')">#반도체</span>
+                <span class="tag-chip" onclick="setQuery('연금')">#연금</span>
+            </div>
+        </section>
+
+        <section id="resultsSection" class="results-section">
+            <!-- Results will be injected here via JS -->
+            <div class="empty-state">
+                <span class="material-symbols-outlined empty-icon">library_books</span>
+                <p>검색어를 입력하여 사설을 찾아보세요.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Editorial Archive Project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

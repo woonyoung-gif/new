@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>신문사설 아카이브 검색</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --border-color: #dfe1e5;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #202124;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            transition: all 0.3s;
+        }
+        .search-box:hover, .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: transparent;
+        }
+        select {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            padding-left: 15px;
+            outline: none;
+            cursor: pointer;
+            color: #5f6368;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding: 10px 5px;
+        }
+        button.search-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button.search-btn:hover {
+            background: #1557b0;
+        }
+        
+        .search-options-info {
+            font-size: 13px;
+            color: #70757a;
+            margin-bottom: 30px;
+            text-align: center;
+            background: #f1f3f4;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .result-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .result-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+        .result-item:hover {
+            background-color: #f8f9fa;
+        }
+        .item-title {
+            font-size: 18px;
+            color: #1a0dab;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .item-meta {
+            font-size: 13px;
+            color: #006621;
+            margin-bottom: 8px;
+        }
+        .item-preview {
+            font-size: 14px;
+            color: #545454;
+            line-height: 1.5;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #e8f0fe;
+            color: #1967d2;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📰 신문사설 아카이브</h1>
+
+    <div class="search-box">
+        <select id="searchType">
+            <option value="all">전체 검색</option>
+            <option value="author">작성자</option>
+            <option value="background">배경 (Background)</option>
+            <option value="evidence">근거 (Evidence)</option>
+            <option value="fact">사실 (Fact)</option>
+        </select>
+        <!-- input 태그 끝에 / 를 추가하여 닫음 -->
+        <input type="text" placeholder="검색어를 입력하세요 (예: 디지털, 김한글, OECD)" id="searchInput" />
+        <button class="search-btn">검색</button>
+    </div>
+
+    <div class="search-options-info">
+        💡 <strong>검색 팁:</strong> 사설의 구조(배경, 근거, 사실)에 맞춰 정밀한 검색이 가능합니다.
+    </div>
+
+    <ul class="result-list">
+        <li class="result-item">
+            <a href="#" class="item-title">디지털 교육 격차, 공교육이 나서야 한다</a>
+            <div class="item-meta">김한글 논설위원 | 2024-01-10</div>
+            <div class="item-preview">
+                <!-- br 태그 끝에 / 를 추가하여 닫음 -->
+                <span class="tag">배경</span> 최근 전국 초중고교의 디지털 기기 보급률이 급증하고 있으나...<br />
+                <span class="tag">사실</span> 현재 디지털 교육 시수는 OECD 평균의 절반 수준인 주당 1시간에 불과하다.
+            </div>
+        </li>
+        <li class="result-item">
+            <a href="#" class="item-title">기후 위기 대응, 기업의 책임 강화해야</a>
+            <div class="item-meta">이초록 전문기자 | 2024-01-11</div>
+            <div class="item-preview">
+                <span class="tag">배경</span> 전 지구적인 이상 기후 현상으로 인한 경제적 피해가 매년 최고치를...<br />
+                <span class="tag">근거</span> 탄소 배출 상위 10개 기업이 전체 배출량의 40%를 차지한다는...
+            </div>
+        </li>
+        <li class="result-item">
+            <a href="#" class="item-title">저출산 대책, 현금 살포보다 육아 환경 개선을</a>
+            <div class="item-meta">박미래 논설위원 | 2024-01-12</div>
+            <div class="item-preview">
+                <span class="tag">배경</span> 합계출산율 0.7명대가 붕괴될 위기에 처했으나, 현금성 지원 정책은...<br />
+                <span class="tag">사실</span> 한국의 남성 육아휴직 사용률은 제도는 존재하나 실사용률은 5%...
+            </div>
+        </li>
+        <li class="result-item">
+            <a href="#" class="item-title">의대 정원 확대, 지역 의료 붕괴 막을 골든타임</a>
+            <div class="item-meta">최생명 의학전문기자 | 2024-01-13</div>
+            <div class="item-preview">
+                <span class="tag">배경</span> 지방 의료원의 의사 구인난이 심화되면서 응급실 뺑뺑이 등 필수...<br />
+                <span class="tag">사실</span> 우리나라 의대 입학 정원은 2006년 이후 18년 동안 동결된 상태다.
+            </div>
+        </li>
+         <li class="result-item">
+            <a href="#" class="item-title">가계부채 뇌관, 선제적 관리 필요하다</a>
+            <div class="item-meta">정경제 논설실장 | 2024-01-14</div>
+            <div class="item-preview">
+                <span class="tag">배경</span> 고금리 기조가 장기화되면서 영끌로 집을 산 2030 세대와 자영업자의...<br />
+                <span class="tag">근거</span> 한국은행 자료에 따르면 가계부채 비율이 GDP 대비 100%를 초과하여...
+            </div>
+        </li>
+        <li class="result-item" style="text-align: center; color: #888;">
+            ... 외 5건의 사설 데이터가 로드되었습니다 ...
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
